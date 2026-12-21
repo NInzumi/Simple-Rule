@@ -1,0 +1,8 @@
+.box {
+  position: absolute;
+  width: var(--w, 100px);
+  height: var(--h, 100px);
+  transform: translate3d(var(--x, 0px), var(--y, 0px),0);
+  background: var(--color, #aaaaff);
+  border: var(--borderThickness, 0px) solid var(--borderColor, hsl(from var(--color, #aaaaff) calc(h + 180) s l));
+}
