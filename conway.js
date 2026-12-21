@@ -1,13 +1,44 @@
 // @ts-check
-const canvas = document.querySelector("canvas")
+const canvas = document.getElementById("main")
+if (!canvas) {
+  throw new Error("no canvas")
+}
 const ctx = canvas.getContext("2d")
-
+if (!ctx) {
+  throw new Error("no 2d")
+}
 const alive = 1
 const empty = 0
 const gridW = canvas.width
 const gridH = canvas.height
 let bufferA = new Uint8Array(gridW * gridH).fill(empty)
 let bufferB = new Uint8Array(gridW * gridH).fill(empty)
+
+const imgData = ctx.createImageData(gridW,gridH)
+const pixelBuffer = new Uint32Array(imgData.data.buffer)
+const emptyColor = 0xff2b3442
+const aliveColor = 0xffd4cbbd
+
+let dtFrame = 1000
+let prevTime = performance.now()
+let accumulator = 0
+
+bufferA.fill(alive,0,gridW)
+function setDtFrame(n){
+  dtFrame = 1000 / n
+}
+function render(src,canvas,pixelBuffer) {
+  for (let i = 0; i < src.length; i++) {
+    if (src[i]) {
+      pixelBuffer[i] = aliveColor
+    }
+    else {
+      pixelBuffer[i] = emptyColor
+    }
+  }
+  canvas.putImageData(imgData, 0,0)
+}
+
 function setcell(src,x,y,val) {  
   if (x < gridW && y < gridH && x > -1 && y > -1) {
     let target = x + (y * gridW)
@@ -17,7 +48,8 @@ function setcell(src,x,y,val) {
   return false
 }
 function getCell(src,x,y) {
-  if (x < gridW && y && gridH && x > -1 && y > -1) {
+  if (x < gridW && y < gridH && x > -1 && y > -1) {
+
     let target = x + (y * gridW)
     return src[target]
   }
@@ -44,5 +76,32 @@ function UpdateCell(src,dst,x,y) {
   //dead or empty
   else {
     if (neighbor === 3) setcell(dst,x,y,alive)
+    else setcell(dst,x,y,empty)
   }
 }
+function swapBuffer() {
+  [bufferA, bufferB] = [bufferB, bufferA]
+}
+function Step(src,dst) {
+  for (let y = 0; y < gridH; y++) {
+    for (let x = 0; x < gridW; x++) {
+      UpdateCell(src,dst,x,y)
+    }
+  }
+}
+setDtFrame(30)
+function loop(){
+  const curTime = performance.now()
+  const dt = curTime - prevTime
+  prevTime = curTime
+
+  accumulator += dt
+  while (accumulator >= dtFrame) {
+    Step(bufferA,bufferB)
+    swapBuffer()
+    accumulator -= dtFrame
+  }
+  render(bufferB, ctx, pixelBuffer)
+  requestAnimationFrame(loop)
+}
+requestAnimationFrame(loop)
