@@ -9,7 +9,7 @@ const gridH = canvas.height
 let bufferA = new Uint8Array(gridW * gridH).fill(empty)
 let bufferB = new Uint8Array(gridW * gridH).fill(empty)
 function setcell(src,x,y,val) {  
-  if (x < gridW && y && gridH && x > -1 && y > -1) {
+  if (x < gridW && y < gridH && x > -1 && y > -1) {
     let target = x + (y * gridW)
     src[target] = val
     return true
@@ -33,16 +33,16 @@ function getNeighborCount(src,x,y) {
   }
   return neighborCount
 }
-function UpdateCell(src,x,y) {
+function UpdateCell(src,dst,x,y) {
   let cell = getCell(src,x,y)
   let neighbor = getNeighborCount(src,x,y)
   if (cell) {
-    if (neighbor < 2) setcell(src,x,y,empty)
-    else if (neighbor > 3) setcell(src,x,y,empty)
-    else setcell(src,x,y,alive)
+    if (neighbor < 2) setcell(dst,x,y,empty)
+    else if (neighbor > 3) setcell(dst,x,y,empty)
+    else setcell(dst,x,y,alive)
   }
   //dead or empty
   else {
-    if (neighbor === 3) setcell(src,x,y,alive)
+    if (neighbor === 3) setcell(dst,x,y,alive)
   }
 }
