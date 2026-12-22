@@ -3,10 +3,14 @@ const canvas = document.getElementById("main")
 if (!canvas) {
   throw new Error("no canvas")
 }
+const FPS_Slide = document.getElementById("FPS_Slide")
+const FPS_Value = document.getElementById("FPS_Value")
+
 const ctx = canvas.getContext("2d")
 if (!ctx) {
   throw new Error("no 2d")
 }
+
 const alive = 1
 const empty = 0
 const gridW = canvas.width
@@ -16,7 +20,7 @@ let bufferB = new Uint8Array(gridW * gridH).fill(empty)
 
 const imgData = ctx.createImageData(gridW,gridH)
 const pixelBuffer = new Uint32Array(imgData.data.buffer)
-const emptyColor = 0xff2b3442
+const emptyColor = 0xff212C2B
 const aliveColor = 0xffd4cbbd
 
 let dtFrame = 1000
@@ -90,6 +94,7 @@ function Step(src,dst) {
   }
 }
 setDtFrame(30)
+
 function loop(){
   const curTime = performance.now()
   const dt = curTime - prevTime
@@ -105,3 +110,18 @@ function loop(){
   requestAnimationFrame(loop)
 }
 requestAnimationFrame(loop)
+FPS_Slide.addEventListener("input", function() {
+  FPS_Value.textContent = FPS_Slide.value
+  setDtFrame(FPS_Slide.value)
+})
+let mouseX = 0;
+let mouseY = 0;
+canvas.addEventListener("pointermove", (Event) => {
+  const rect = canvas.getBoundingClientRect()
+  const scaleX = gridW / rect.left
+  const ScaleY = gridH / rect.top
+  
+  if (Event.button === 0) {
+    
+  } 
+})
