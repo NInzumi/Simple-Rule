@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Interesting Property</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./tailw.css"
+</head>
+
+<body>
+  <div id="Explain">
+    
+    <section data-Count="0" hidden>
+      <h2>Hello to my very cool website</h2>
+      <a href="./conway.html">WIWOK</a>
+      <button type="button" data-to="1">Next</button>
+    </section>
+    <section data-Count="1" hidden>
+
+      <div class="flex flex-col mt-4 w-full max-w-3xl mx-auto my-0">
+        <div class=" shadow-[4px_4px_25px_2px_#738c8f]" id="Article">
+          <article>
+            <h3><b>Do you know Conway's Game of Life?</b></h3>
+            <p style="text-indent: 20px;">
+              It is a <a href="https://en.wikipedia.org/wiki/Zero-player_game" title="Click to learn more in wiki article" target="_blank" rel="noopener noreferrer">Zero-player game</a>. Meaning a game that dont require further input except initial state.
+              <br>There only empty or alive cell. With some simple rules, now considered as <a href="https://en.wikipedia.org/wiki/Turing_completeness" title="Click to learn more in wiki article" target="_blank" rel="noopener noreferrer">Turing Complete</a>.
+              <br>So we here to learn how such simple rules could form a complex ideas.
+              <br>
+              <br><b>Here a short demonstration of conway of life:
+            </p>
+          </article>
+        <img id="ConwayGIF" src="conway.gif" placeholder="A cool Image">
+        </div>
+        
+        <div class="flex justify-end relative">
+          <button type="submit" data-to="2"
+          class="rounded-b-md  h-8 w-16 bg-blue-500 text-blue-50 flex justify-end ml-autoi inset-shadow-[-1px_-2px_20px_2px_#1240bb]"
+          id="ContinueButton">
+          </button>
+            <span class="rotate-90 absolute pointer-events-none text-blue-50 left-1/2 top-1/2 translate-x-2 translate-y-2" id="ContinueText"> Next</span>
+          </div>
+      </div>
+    </section>  
+  </div>
+
+
+  <script src="./UI.js"></script>
+</body>
+</html>

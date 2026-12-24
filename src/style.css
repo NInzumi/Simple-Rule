@@ -1,0 +1,40 @@
+body {
+  background: url(WebBackground.webp) repeat;
+  background-size: 2rem;
+}
+#Article {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  background-color: #f0ffffae;
+  #ConwayGIF {
+    margin: 0 auto;
+    justify-content: center;
+    width: 50vmin;
+    height: 50vmin;
+  }
+}
+@keyframes ExtendYDown {
+  from { transform: scaleY(1);}
+  to { transform: scaleY(2);}
+}
+@keyframes ReturnExtendYDown {
+  
+}
+#ContinueButton {
+  transform-origin: top;
+  transform: scaleY(1);
+  transition: transform 200ms ease-out;
+}
+#ContinueText {
+  font-family: fantasy;
+  opacity: 0;
+  transition: opacity 200ms ease-in;
+}
+#ContinueButton:hover {
+  transform: scaleY(2);
+  & + #ContinueText {
+    opacity: 1;
+    transition: opacity 400ms ease-out;
+  }
+}
